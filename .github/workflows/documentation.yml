@@ -1,0 +1,78 @@
+name: Documentation
+
+on:
+  push:
+    branches:
+      - splink4_maintenance
+  pull_request:
+    branches:
+      - splink4_maintenance
+    paths:
+      # files that affect the docs build:
+      - docs/**
+      - CONTRIBUTING.md
+      - mkdocs.yml
+      # and potentially dependencies - build is quick so shouldn't be too much pain to run this:
+      - pyproject.toml
+      - uv.lock
+  workflow_dispatch:
+
+permissions: {}
+
+jobs:
+  build:
+    name: Build Documentation
+    runs-on: ubuntu-latest
+    permissions:
+      contents: read
+    steps:
+      - name: Checkout
+        id: checkout
+        uses: actions/checkout@9c091bb21b7c1c1d1991bb908d89e4e9dddfe3e0 # v7.0.0
+        with:
+          persist-credentials: false
+
+      - name: Setup uv
+        id: setup_uv
+        uses: astral-sh/setup-uv@fac544c07dec837d0ccb6301d7b5580bf5edae39 # v8.2.0
+        with:
+          enable-cache: false
+
+      - name: Install Python 3.13
+        id: install_python313
+        run: uv python install 3.13
+
+      - name: Install dependencies
+        id: install_dependencies
+        run: uv sync --python 3.13 --group docs
+
+      - name: Build documentation
+        id: build_documentation
+        run: uv run mkdocs build
+
+      - name: Upload built site
+        id: upload_built_site
+        uses: actions/upload-pages-artifact@fc324d3547104276b827a68afc52ff2a11cc49c9 # v5.0.0
+        with:
+          path: site
+
+  deploy:
+    if: github.event_name == 'push' && github.ref == 'refs/heads/splink4_maintenance'
+    needs: build
+    name: Deploy Documentation to GitHub Pages
+    runs-on: ubuntu-latest
+    environment:
+      name: github-pages
+      url: ${{ steps.deploy_pages.outputs.page_url }}
+    permissions:
+      contents: read
+      id-token: write
+      pages: write
+    steps:
+      - name: Configure Pages
+        id: configure_pages
+        uses: actions/configure-pages@45bfe0192ca1faeb007ade9deae92b16b8254a0d # v6.0.0
+
+      - name: Deploy to GitHub Pages
+        id: deploy_pages
+        uses: actions/deploy-pages@cd2ce8fcbc39b97be8ca5fce6e763baed58fa128 # v5.0.0
