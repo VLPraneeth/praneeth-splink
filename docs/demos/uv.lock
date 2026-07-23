@@ -2833,7 +2833,7 @@ docs = [
     { name = "jinja2", marker = "python_full_version >= '3.13'", specifier = ">=3.1.6" },
     { name = "mkdocs", marker = "python_full_version >= '3.13'", specifier = ">=1.6.1" },
     { name = "mkdocs-llmstxt", marker = "python_full_version >= '3.13'", specifier = ">=0.5.0" },
-    { name = "mkdocs-material", marker = "python_full_version >= '3.13'", specifier = ">=9.6.22" },
+    { name = "mkdocs-material", marker = "python_full_version >= '3.13'", specifier = ">=9.7.6" },
     { name = "mkdocs-rss-plugin", marker = "python_full_version >= '3.13'", specifier = ">=1.15.0" },
     { name = "mkdocs-video", marker = "python_full_version >= '3.13'", specifier = ">=1.5.0" },
     { name = "mkdocstrings", marker = "python_full_version >= '3.13'", specifier = ">=0.26.1" },
